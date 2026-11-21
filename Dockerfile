@@ -1,5 +1,6 @@
 # Portfólio: arquivos estáticos servidos pelo nginx. Só o site entra na imagem (nada de testes ou scripts).
-FROM nginx:1.27-alpine
+# 1.30 = série stable; a 1.30.7 (18/11/2026) corrige as CVEs de HTTP/2 e outras 8. A tag pega os próximos patches.
+FROM nginx:1.30-alpine
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY seguranca.conf /etc/nginx/seguranca.conf
