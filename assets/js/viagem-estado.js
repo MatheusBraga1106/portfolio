@@ -1,8 +1,8 @@
 // Estado da viagem horizontal, derivado SÓ da posição da rolagem (nada é guardado).
 // Por isso voltar, pular e recarregar caem sempre no mesmo lugar.
 
-export const DWELL = 1.15; // telas de rolagem paradas em cada caso, enquanto a interação dele anda
-export const MOVE = 0.85; // telas de rolagem para atravessar até o próximo caso
+export const DWELL = 0.8; // telas de rolagem paradas em cada caso, enquanto a interação dele anda
+export const MOVE = 0.6; // telas de rolagem para atravessar até o próximo caso
 
 /** Comprimento da viagem, em telas, para n paradas. */
 export const span = (n) => n * DWELL + (n - 1) * MOVE;

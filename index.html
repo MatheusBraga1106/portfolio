@@ -1,8 +1,205 @@
 <!doctype html>
 <html lang="pt-BR">
-<head><meta charset="utf-8"><title>Portfólio · desenvolvimento</title></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Matheus Braga · Sistemas sob medida</title>
+  <meta name="description" content="Atendimento automático no WhatsApp, painéis, alertas e sistemas sob medida, feitos e mantidos no ar por Matheus Braga, de Goiânia.">
+  <link rel="canonical" href="https://matheusbragadev.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://matheusbragadev.com/">
+  <meta property="og:title" content="Matheus Braga · Sistemas sob medida">
+  <meta property="og:description" content="Atendimento automático no WhatsApp, painéis, alertas e sistemas sob medida, no ar.">
+  <meta property="og:image" content="https://matheusbragadev.com/assets/img/og-clientes.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts/fontes.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/abertura.css">
+  <link rel="stylesheet" href="/assets/css/viagem.css">
+  <link rel="stylesheet" href="/assets/css/final.css">
+  <script type="module" src="/assets/js/main.js"></script>
+</head>
 <body>
-  <!-- Só para desenvolvimento: no ar, o nginx entrega uma das versões pelo endereço. -->
-  <p><a href="/ia/">Versão IA (ia.matheusbragadev.com)</a> · <a href="/clientes/">Versão clientes (matheusbragadev.com)</a></p>
+  <div class="cur" aria-hidden="true"></div>
+  <header class="top g"><div class="w"><a class="marca" href="/" aria-label="Matheus Braga, início"><span class="lg">Matheus Braga</span><span class="sm" aria-hidden="true">MB</span></a><nav aria-label="Seções"><a href="#viagem">Casos</a><a href="/projetos/"><span class="lg">Outros </span>projetos</a><a href="/sobre/">Quem sou</a><a href="#contato">Contato</a></nav></div></header>
+
+  <main>
+    <section class="hero" id="hero" aria-label="Abertura">
+      <div class="poster" aria-hidden="true"><img src="/assets/img/racing-volante-700.webp" srcset="/assets/img/racing-volante-700.webp 700w, /assets/img/racing-volante.webp 1400w" sizes="(max-width: 860px) 50vw, 40vw" alt="" fetchpriority="high"><img src="/assets/img/radar-demo-700.webp" srcset="/assets/img/radar-demo-700.webp 700w, /assets/img/radar-demo.webp 1400w" sizes="(max-width: 860px) 50vw, 40vw" alt=""><img src="/assets/img/findbus-busca-700.webp" srcset="/assets/img/findbus-busca-700.webp 700w, /assets/img/findbus-busca.webp 1400w" sizes="(max-width: 860px) 50vw, 40vw" alt=""><img src="/assets/img/racing-painel-700.webp" srcset="/assets/img/racing-painel-700.webp 700w, /assets/img/racing-painel.webp 1400w" sizes="(max-width: 860px) 50vw, 40vw" alt=""></div>
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div class="veil"></div>
+      <div class="copy g"><div class="w">
+        <h1 class="longa"><span class="sr">Do problema ao sistema funcionando.</span><span aria-hidden="true" class="split">Do problema ao sistema funcionando.</span></h1>
+        <div class="side"><p>Atendimento automático no WhatsApp, painéis, alertas e sistemas sob medida, feitos e mantidos no ar por mim.</p><a class="cta" href="#viagem" data-hover>Ver o que eu já fiz ↓</a></div>
+      </div></div>
+    </section>
+<div class="ride" id="viagem">
+  <div class="stage">
+    <div class="line g" aria-label="Linha do tempo dos projetos"><div class="w in">
+      <nav class="track" aria-label="Projetos">
+        <div class="rail"></div><div class="done" id="done"></div>
+        <ol class="stops" id="stops">
+          <li><a href="#p1" data-go="0" data-hover><i>01</i><span>Bot Lab 3D</span></a></li>
+          <li><a href="#p2" data-go="1" data-hover><i>02</i><span>FindBus</span></a></li>
+          <li><a href="#p3" data-go="2" data-hover><i>03</i><span>Radar</span></a></li>
+          <li><a href="#p4" data-go="3" data-hover><i>04</i><span>Extrator</span></a></li>
+        </ol>
+        <div class="head" id="ponteiro" aria-hidden="true"></div>
+      </nav>
+      <span class="where" id="onde">01 / 04 · Bot Lab 3D</span>
+    </div></div>
+
+    <div class="strip" id="strip">
+      <section class="scene s1" id="p1" aria-labelledby="h-1"><div class="grid">
+        <span class="giant" data-depth=".5" aria-hidden="true">WhatsApp</span>
+        <div class="copy2" data-depth=".12">
+          <div class="lbl">Projeto 01 · Estágio · Grupo Odilon Santos</div>
+          <h2 id="h-1">Bot do Lab 3D</h2>
+          <p class="short">Atendimento no WhatsApp que funciona sozinho.</p>
+          <dl class="pr">
+            <div><dt>Problema</dt><dd>Para pedir uma peça, o funcionário tinha que ir pessoalmente ao laboratório.</dd></div>
+            <div><dt>Solução</dt><dd>Um atendente no WhatsApp que entende o pedido, pede foto quando precisa, registra tudo e chama uma pessoa quando o assunto foge do combinado.</dd></div>
+            <div><dt>Resultado</dt><dd>O pedido sai do celular, a qualquer hora, e nada se perde.</dd></div>
+          </dl>
+          <div class="acts"><a class="quero" href="https://wa.me/5562991843790?text=Ol%C3%A1%2C%20Matheus!%20Vi%20o%20atendimento%20no%20WhatsApp%20no%20seu%20site%20e%20quero%20algo%20parecido." target="_blank" rel="noopener" data-hover>Quero algo assim →</a></div>
+        </div>
+        <div class="vis" data-depth=".3">
+          <div class="phone" role="img" aria-label="Conversa de exemplo no WhatsApp: pedido de peça registrado e pergunta fora do escopo passada a um atendente">
+            <div class="bar"><div class="av">3D</div><div><b>Laboratório 3D</b><span id="typing">online · conversa de exemplo</span></div></div>
+            <div class="msgs" id="msgs">
+              <div class="m me">Quebrou a presilha do painel de um carro. Vocês fazem?</div>
+              <div class="m" data-agent="t"><small>Triagem</small>É um pedido de peça. Manda uma foto?</div>
+              <div class="m me">[foto da peça]</div>
+              <div class="m" data-agent="p"><small>Pedido</small>Registrado. Te aviso quando entrar em produção.</div>
+              <div class="m me">E o ar-condicionado da garagem?</div>
+              <div class="m sys" data-agent="h">fora do escopo → atendente humano</div>
+            </div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene s2" id="p2" aria-labelledby="h-2"><div class="grid">
+        <span class="giant" data-depth=".5" aria-hidden="true">Tempo real</span>
+        <div class="copy2" data-depth=".12">
+          <div class="lbl">Projeto 02 · Projeto próprio · no ar</div>
+          <h2 id="h-2">FindBus</h2>
+          <div class="stat" aria-label="Mais de 900 usuários por dia útil"><span id="cnt">900</span>+<small>usuários por dia útil</small></div>
+          <p>Informação em tempo real para a cidade inteira: mostra se o ônibus que está chegando tem ar-condicionado, rápido mesmo com muita gente acessando.</p>
+          <div class="acts"><a class="btn" href="https://findbus.com.br" target="_blank" rel="noopener" data-hover><span>Abrir findbus.com.br ↗</span></a><a class="quero" href="https://wa.me/5562991843790?text=Ol%C3%A1%2C%20Matheus!%20Vi%20o%20FindBus%20no%20seu%20site%20e%20quero%20um%20painel%20em%20tempo%20real%20parecido." target="_blank" rel="noopener" data-hover>Quero algo assim →</a></div>
+        </div>
+        <div class="vis" data-depth=".3">
+          <!-- réplica do painel do FindBus (mesma cara do site real), com dados de exemplo -->
+          <div class="fb" role="img" aria-label="Painel do FindBus no ponto 5198: ônibus da linha 268 chegando, com o tempo de chegada e se têm ar-condicionado">
+            <div class="fb-top"><b>Painel de Rastreamento</b><span>Consulte os próximos ônibus do seu ponto em tempo real</span></div>
+            <div class="fb-search"><span class="fb-in">5198</span><span class="fb-go">Buscar</span><span class="fb-map">Procure seu ponto no mapa</span></div>
+            <div class="fb-head"><b>Ponto 5198</b><span class="fb-ico" aria-hidden="true">↻ ☆</span></div>
+            <div class="fb-line">
+              <div class="fb-lh"><span class="fb-badge">268</span><div><b>Linha 268</b><small><i></i>Atualizado há <span id="fbAge">5</span> s</small></div><span class="fb-rota">Ver Rota</span></div>
+              <div class="fb-arr" id="fbArr"></div>
+            </div>
+            <div class="fb-note">réplica com dados de exemplo · o painel real está em findbus.com.br</div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene s3" id="p3" aria-labelledby="h-3"><div class="grid">
+        <span class="giant" data-depth=".5" aria-hidden="true">R$ 374</span>
+        <div class="copy2" data-depth=".12">
+          <div class="lbl">Projeto 03 · Projeto próprio · demonstração</div>
+          <h2 id="h-3">Radar de Preços</h2>
+          <p class="short">Avisa quando o preço bate a meta, volta ao estoque ou chega ao menor do mês.</p>
+          <p>Alertas automáticos de preço: acompanha várias lojas e avisa no Telegram quando bate a meta, quando volta ao estoque ou quando chega ao menor preço do mês. Nunca compra nada.</p>
+          <div class="acts"><a class="btn" href="https://radar-demo.hubdev.app" target="_blank" rel="noopener" data-hover><span>Abrir a demonstração ↗</span></a><a class="quero" href="https://wa.me/5562991843790?text=Ol%C3%A1%2C%20Matheus!%20Vi%20o%20Radar%20de%20Pre%C3%A7os%20no%20seu%20site%20e%20quero%20alertas%20autom%C3%A1ticos%20parecidos." target="_blank" rel="noopener" data-hover>Quero algo assim →</a></div>
+        </div>
+        <div class="vis" data-depth=".3">
+          <div class="chart">
+            <div class="hd"><div><div class="lbl" style="opacity:.6">SSD NVMe 1 TB (exemplo)</div><div class="now" id="price">R$ 429,00</div></div><span class="tag" id="tag">falta R$ 49,00 para a meta</span></div>
+            <svg viewBox="0 0 600 200" id="spark" role="img" aria-label="Preço caindo de R$ 429 para R$ 374,90 e cruzando a meta de R$ 380"></svg>
+            <div class="toast" id="toast" role="status"><b>Telegram · Radar de Preços</b>Abaixo da meta: R$ 374,90 no Pix. Menor preço em 30 dias.</div>
+          </div>
+        </div>
+      </div></section>
+
+      <section class="scene s4" id="p4" aria-labelledby="h-4"><div class="grid">
+        <span class="giant" data-depth=".5" aria-hidden="true">9.820</span>
+        <div class="copy2" data-depth=".12">
+          <div class="lbl">Projeto 04 · Pesquisa · UFG</div>
+          <h2 id="h-4">Extrator de faturas</h2>
+          <p class="short">Conta de água em PDF vira planilha conferida, sem digitar nada.</p>
+          <dl class="pr">
+            <div><dt>Problema</dt><dd>Conferir consumo, taxas e hidrômetros de milhares de faturas de água era trabalho manual, lento e sujeito a erro.</dd></div>
+            <div><dt>Solução</dt><dd>Um extrator lê as faturas, até as escaneadas, organiza os valores por unidade e confere os campos entre si para apontar o que parece errado.</dd></div>
+            <div><dt>Resultado</dt><dd>9.820 faturas processadas. Num lote de 1.119 PDFs reais, as faturas suspeitas caíram de 217 para 63.</dd></div>
+          </dl>
+          <div class="acts"><a class="btn" href="https://github.com/MatheusBraga1106/extrator-faturas-agua" target="_blank" rel="noopener" data-hover><span>Código no GitHub ↗</span></a><a class="quero" href="https://wa.me/5562991843790?text=Ol%C3%A1%2C%20Matheus!%20Vi%20o%20Extrator%20de%20faturas%20no%20seu%20site%20e%20tenho%20documentos%20para%20automatizar." target="_blank" rel="noopener" data-hover>Quero algo assim →</a></div>
+        </div>
+        <div class="vis" data-depth=".3">
+          <div class="fat" role="img" aria-label="Exemplo: faturas de água em PDF organizadas numa planilha; a conferência aponta uma fatura em que o valor não bate com o consumo">
+            <div class="fat-hd"><span class="fat-pdf">faturas_agua.pdf</span><span aria-hidden="true">→</span><b>planilha conferida</b></div>
+            <table>
+              <thead><tr><th>Unidade</th><th>Mês</th><th class="n">m³</th><th class="n">Valor</th><th>Conferência</th></tr></thead>
+              <tbody id="fatLinhas">
+                <tr><td>Unidade 01</td><td>jan</td><td class="n">412</td><td class="n">R$ 6.180,40</td><td><span class="chk ok">✓ ok</span></td></tr>
+                <tr><td>Unidade 02</td><td>jan</td><td class="n">96</td><td class="n">R$ 1.412,75</td><td><span class="chk ok">✓ ok</span></td></tr>
+                <tr><td>Unidade 03</td><td>jan</td><td class="n">233</td><td class="n">R$ 3.507,10</td><td><span class="chk ok">✓ ok</span></td></tr>
+                <tr><td>Unidade 04</td><td>jan</td><td class="n">1.870</td><td class="n">R$ 4.210,00</td><td><span class="chk sus">⚠ valor × consumo</span></td></tr>
+                <tr><td>Unidade 05</td><td>jan</td><td class="n">158</td><td class="n">R$ 2.371,90</td><td><span class="chk ok">✓ ok</span></td></tr>
+                <tr><td>Unidade 06</td><td>jan</td><td class="n">301</td><td class="n">R$ 4.533,60</td><td><span class="chk ok">✓ ok</span></td></tr>
+              </tbody>
+            </table>
+            <div class="fat-res"><span><b id="fatOk">5</b> conferidas</span><span><b id="fatSus">1</b> para revisar</span></div>
+            <div class="fat-note">dados de exemplo · o sistema da pesquisa é restrito à UFG</div>
+          </div>
+        </div>
+      </div></section>
+    </div>
+  </div>
+</div>
+
+<section class="ia-uso g" id="servicos" aria-labelledby="h-uso"><div class="w">
+  <div class="lbl" style="color:var(--yellow)">Serviços</div>
+  <h2 id="h-uso">O que eu posso fazer por você</h2>
+  <ol class="uso">
+    <li><b>Atendimento automático no WhatsApp</b><span>Responde, entende o pedido, registra e chama uma pessoa quando precisa.</span><a class="ex" href="#p1" data-hover>Exemplo: Bot do Lab 3D →</a></li>
+    <li><b>Painéis e sistemas internos</b><span>A informação da sua operação organizada num lugar só, com acesso protegido.</span><a class="ex" href="#p2" data-hover>Exemplo: FindBus →</a></li>
+    <li><b>Alertas e automações</b><span>Avisos na hora certa e tarefas repetitivas feitas sozinhas, até ler documentos e planilhas.</span><a class="ex" href="#p4" data-hover>Exemplo: Extrator de faturas →</a></li>
+    <li><b>Sites e aplicativos com cara de produto</b><span>Interfaces caprichadas, rápidas e no seu próprio endereço.</span><a class="ex" href="/projetos/#sim-racing" data-hover>Exemplo: Hub Sim Racing →</a></li>
+  </ol>
+</div></section>
+
+<section class="infra g" id="infra" aria-labelledby="h-inf"><div class="w">
+  <div class="lbl" style="color:var(--dim)">Hospedagem · como fica no ar</div>
+  <h2 id="h-inf">Entrego funcionando e no ar, não só o código.</h2>
+  <p class="infra-sub">Cada sistema roda no meu servidor, com endereço próprio, HTTPS e atualização a cada mudança. Você usa; a hospedagem e a manutenção ficam comigo.</p>
+  <div class="net"><div class="ln" aria-hidden="true"></div><div class="pkt" id="pkt" aria-hidden="true"></div>
+    <div class="node"><i>01</i><b>Você</b><span>abre o endereço</span></div>
+    <div class="node"><i>02</i><b>Cloudflare</b><span>DNS, HTTPS e cache</span></div>
+    <div class="node"><i>03</i><b>VPS Hetzner</b><span>um servidor Linux</span></div>
+    <div class="node"><i>04</i><b>Dokploy</b><span>deploy a cada mudança</span></div>
+    <div class="node"><i>05</i><b>Containers</b><span>um por sistema</span></div>
+  </div>
+  <div class="live"><span>este site</span><a href="https://findbus.com.br" target="_blank" rel="noopener" data-hover>findbus.com.br ↗</a><a href="https://radar-demo.hubdev.app" target="_blank" rel="noopener" data-hover>demonstração do radar ↗</a><span>radar de preços</span><span>painéis internos</span></div>
+</div></section>
+
+<section class="ct g" id="contato" aria-labelledby="h-ct"><div class="w">
+  <div class="lbl">Contato</div>
+  <h2 id="h-ct"><span>Vamos</span> <span>conversar?</span></h2>
+  <p class="ct-sub">Me conte o seu caso pelo WhatsApp ou por e-mail.</p>
+  <div class="row">
+    <a class="ct-zap" href="https://wa.me/5562991843790?text=Ol%C3%A1%2C%20Matheus!%20Vi%20o%20seu%20site%20e%20quero%20conversar%20sobre%20um%20sistema." target="_blank" rel="noopener" data-hover><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Chamar no WhatsApp</a>
+    <button class="mag" id="mag" type="button" data-hover><span>Copiar</span> <span>e-mail</span></button>
+    <div class="mail"><code id="mail" data-u="contato" data-d="matheusbragadev.com"></code><a id="mailLink" href="#contato" data-hover>Escrever e-mail →</a></div>
+  </div>
+</div></section>
+  </main>
+<footer class="g"><div class="w ft"><span>Matheus Braga · Goiânia, GO</span><nav aria-label="Rodapé"><a href="/projetos/">Outros projetos</a><a href="/sobre/">Quem sou</a><a href="https://www.linkedin.com/in/mmatheusbraga/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/MatheusBraga1106" target="_blank" rel="noopener">GitHub ↗</a></nav></div></footer>
+  <a class="zap" id="zap" href="https://wa.me/5562991843790?text=Ol%C3%A1%2C%20Matheus!%20Vi%20o%20seu%20site%20e%20quero%20conversar%20sobre%20um%20sistema." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp" data-hover><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>WhatsApp</span></a>
+  <div class="sr" aria-live="polite" id="live"></div>
 </body>
 </html>

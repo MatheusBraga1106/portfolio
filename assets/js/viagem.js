@@ -2,9 +2,8 @@
 import { viagem, DWELL, MOVE, span } from './viagem-estado.js';
 import { irPara } from './rolagem.js';
 
-const NOMES = ['Bot Lab 3D', 'FindBus', 'Radar', 'Sim Racing'];
+const NOMES = ['Bot Lab 3D', 'FindBus', 'Radar', 'Extrator'];
 const prender = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
-const suave = (a, b, x) => { const t = prender((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const brl = (v) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 /** Parada 1: a conversa aparece com a rolagem. */
@@ -16,9 +15,9 @@ function paradaBot() {
   };
 }
 
-/** Parada 2: contador de visitas e a réplica do painel do FindBus (só os cartões novos animam). */
+/** Parada 2: réplica do painel do FindBus (só os cartões novos animam). O número de usuários fica fixo no HTML. */
 function paradaFindBus(reduzido) {
-  const cnt = document.getElementById('cnt'), arr = document.getElementById('fbArr'), idade = document.getElementById('fbAge');
+  const arr = document.getElementById('fbArr'), idade = document.getElementById('fbAge');
   let age = 5, proximo = 50061, timer = null, ligado = false;
   const chegadas = [{ p: 50040, m: 9, ac: 1 }, { p: 50054, m: 21, ac: 1 }, { p: 50017, m: 39, ac: 0 }];
   const desenhar = () => {
@@ -39,7 +38,7 @@ function paradaFindBus(reduzido) {
     if (reduzido || v === ligado) return; ligado = v; clearInterval(timer);
     if (v) timer = setInterval(() => { age += 1; if (age >= 3) passo(); else idade.textContent = age; }, 830);
   };
-  return { quadro: (p) => { cnt.textContent = String(Math.round(900 * suave(0, 0.6, p))); }, relogio };
+  return { quadro: () => {}, relogio };
 }
 
 /** Parada 3: o gráfico desenha e o preço cai até cruzar a meta (dados de exemplo da demonstração). */
@@ -63,28 +62,20 @@ function paradaRadar() {
   };
 }
 
-/** Parada 4: o volante gira com a rolagem; arrastar ou as setas somam. */
-function paradaVolante(reduzido) {
-  const vol = document.getElementById('wheel'), ang = document.getElementById('ang'), tq = document.getElementById('tq'), marcha = document.getElementById('gear');
-  let daRolagem = 0, doUsuario = 0, arrastando = false, ux = 0;
-  const desenhar = () => {
-    const a = Math.round(Math.max(-450, Math.min(450, daRolagem + doUsuario)));
-    vol.style.transform = 'rotate(' + a + 'deg)'; ang.textContent = a + '°';
-    tq.textContent = Math.min(100, Math.round(Math.abs(a) / 4.5)) + '%';
-    marcha.textContent = Math.abs(a) < 30 ? 'N' : String(Math.min(6, 1 + Math.floor(Math.abs(a) / 75)));
-    vol.setAttribute('aria-valuenow', a); vol.setAttribute('aria-valuetext', a + ' graus');
+/** Parada 4: as faturas entram na planilha uma a uma, cada uma já com o resultado da conferência. */
+function paradaExtrator() {
+  const linhas = [...document.querySelectorAll('#fatLinhas tr')];
+  const ok = document.getElementById('fatOk'), sus = document.getElementById('fatSus');
+  return (p) => {
+    const n = Math.round(prender(p / 0.85) * linhas.length);
+    let nOk = 0, nSus = 0;
+    linhas.forEach((tr, j) => {
+      const mostra = j < n;
+      tr.classList.toggle('off', !mostra);
+      if (mostra) { if (tr.querySelector('.sus')) nSus++; else nOk++; }
+    });
+    ok.textContent = nOk; sus.textContent = nSus;
   };
-  vol.addEventListener('pointerdown', (e) => { arrastando = true; ux = e.clientX; vol.setPointerCapture(e.pointerId); });
-  vol.addEventListener('pointermove', (e) => { if (!arrastando) return; doUsuario += (e.clientX - ux) * 0.9; ux = e.clientX; desenhar(); });
-  ['pointerup', 'pointercancel'].forEach((t) => vol.addEventListener(t, () => {
-    arrastando = false;
-    if (window.gsap && !reduzido) { const o = { v: doUsuario }; gsap.to(o, { v: 0, duration: 0.9, ease: 'power3.out', onUpdate: () => { doUsuario = o.v; desenhar(); } }); }
-  }));
-  vol.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') { doUsuario -= 30; desenhar(); e.preventDefault(); }
-    if (e.key === 'ArrowRight') { doUsuario += 30; desenhar(); e.preventDefault(); }
-  });
-  return (p) => { daRolagem = Math.sin(p * Math.PI * 2) * 160; desenhar(); };
 }
 
 /** Liga a viagem. Devolve rolarPara(k, instantaneo) para levar a uma parada. */
@@ -103,7 +94,7 @@ export function iniciarViagem(lenis) {
   const yDaParada = (k) => topo() + ((k * CICLO + DWELL * 0.8) / SPAN) * (trilho.offsetHeight - innerHeight);
 
   const fb = paradaFindBus(reduzido);
-  const quadros = [paradaBot(), fb.quadro, paradaRadar(), paradaVolante(reduzido)];
+  const quadros = [paradaBot(), fb.quadro, paradaRadar(), paradaExtrator()];
   let mostrado = -1;
 
   const desenhar = () => {

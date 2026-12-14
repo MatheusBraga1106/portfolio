@@ -3,7 +3,7 @@ import { abrir } from './ajuda.mjs';
 
 test('título acessível', async ({ page }) => {
   await abrir(page);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Construo com IA e coloco no ar.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Do problema ao sistema funcionando.');
 });
 
 test('3D liga', async ({ page }, info) => {

@@ -4,7 +4,7 @@
 */
 :root{
   --ink:#0c0c0b; --paper:#efede8; --dim:#8e8b85; --rule:#2a2927; --yellow:#ffd400; --amber:#f5a524; --signal:#cc1424;
-  --bot:#b7c4ad; --bus:#16203a; --radar:#c6bdd3; --race:#121110;
+  --bot:#b7c4ad; --bus:#16203a; --radar:#c6bdd3; --agua:#0f2b31;
   --display:"Archivo","Helvetica Neue",Arial,sans-serif;
   --sign:"Big Shoulders Display",Impact,sans-serif;
   --text:"Geist","Helvetica Neue",Arial,sans-serif;
@@ -34,11 +34,19 @@ img{max-width:100%;display:block}
 /* rolando para baixo o topo sai da frente do conteúdo; os links continuam focáveis (o foco traz o topo de volta) */
 .top.oculto{transform:translateY(-110%)}
 .top .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:16px}
-.top b{font-family:var(--display);font-stretch:120%;font-weight:800;letter-spacing:.02em;text-transform:uppercase;font-size:14px}
+.top .marca{text-decoration:none;font-family:var(--display);font-stretch:120%;font-weight:800;letter-spacing:.02em;text-transform:uppercase;font-size:14px}
 .top nav{display:flex;gap:18px;flex-wrap:wrap}
-.top a{text-decoration:none;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase}
-.top b{white-space:nowrap}
-@media (max-width:480px){.top .w{padding-block:14px}.top nav{gap:12px;flex-wrap:nowrap}.top a{font-size:10px;letter-spacing:.08em}.top b{font-size:12px}}
+.top nav a{text-decoration:none;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase}
+.top .marca{white-space:nowrap;font-size:14px}
+.top .sm{display:none}
+@media (max-width:600px){.top .lg{display:none}.top .sm{display:inline}}
+@media (max-width:480px){.top .w{padding-block:14px}.top nav{gap:12px;flex-wrap:nowrap}.top nav a{font-size:10px;letter-spacing:.08em}.top .marca{font-size:13px}}
 
 /* sem movimento: tudo vira página comum (cada seção completa o seu bloco .flat) */
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* botão flutuante de WhatsApp: fora do topo (o topo usa mistura de cores e mudaria o verde) */
+.zap{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:55;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:#25d366;color:#0b2414;font:700 14px var(--text);text-decoration:none;box-shadow:0 10px 30px -8px rgba(0,0,0,.55);transition:transform .25s var(--ease),opacity .25s}
+.zap:hover{transform:translateY(-2px)}
+.zap.fora{opacity:0;transform:translateY(20px);pointer-events:none}
+@media (max-width:600px){.zap{padding:13px}.zap span{display:none}}

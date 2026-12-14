@@ -46,7 +46,7 @@ test('leitor de tela lê "Vamos conversar?" e "Copiar e-mail" com espaço', asyn
 test('contato tem link para escrever o e-mail', async ({ page }) => {
   await abrir(page);
   const link = page.getByRole('link', { name: /Escrever e-mail/ });
-  await expect(link).toHaveAttribute('href', 'mailto:mmatheusbragamed@gmail.com');
+  await expect(link).toHaveAttribute('href', 'mailto:contato@matheusbragadev.com');
 });
 
 test('topo some ao rolar para baixo e volta ao rolar para cima ou ao focar', async ({ page }) => {
@@ -66,7 +66,7 @@ test('topo some ao rolar para baixo e volta ao rolar para cima ou ao focar', asy
   await expect.poll(visivel).toBe(true);
 });
 
-for (const caminho of ['/ia/?teste', '/clientes/?teste']) {
+for (const caminho of ['/?teste']) {
   for (const [w, h] of [[1440, 900], [1100, 800], [900, 760]]) {
     test(`título da abertura não encosta no texto ao lado (${caminho} ${w}px)`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
@@ -83,86 +83,17 @@ for (const caminho of ['/ia/?teste', '/clientes/?teste']) {
   }
 }
 
-test.describe('caixa de ferramentas com física', () => {
-  test.beforeEach(async ({ page }) => {
-    await abrir(page);
-    await pronto(page);
-    await page.evaluate(() => { const c = document.getElementById('caixa'); window.__site.irPara(c.getBoundingClientRect().top + scrollY, true); });
-    await expect(page.locator('#caixa')).toHaveClass(/phys/, { timeout: 8000 });
-  });
-
-  test('arrastar fora das peças não seleciona o texto da seção', async ({ page }) => {
-    const c = await page.locator('#caixa').boundingBox();
-    await page.mouse.move(c.x + c.width * 0.75, c.y + c.height * 0.45);
-    await page.mouse.down();
-    await page.mouse.move(c.x + 30, c.y + 60, { steps: 8 });
-    await page.mouse.up();
-    expect(await page.evaluate(() => getSelection().toString())).toBe('');
-  });
-
-  test('depois de chacoalhar, as peças param legíveis e dentro da caixa', async ({ page }) => {
-    for (let i = 0; i < 3; i++) { await page.locator('#shake').click(); await page.waitForTimeout(250); }
-    await page.waitForTimeout(4500);
-    const r = await page.evaluate(() => {
-      const caixa = document.getElementById('caixa');
-      const cr = caixa.getBoundingClientRect();
-      const area = { left: cr.left + caixa.clientLeft, top: cr.top + caixa.clientTop };
-      area.right = area.left + caixa.clientWidth; area.bottom = area.top + caixa.clientHeight;
-      return [...caixa.querySelectorAll('.chip')].map((el) => {
-        const m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)\s*rotate\(([-\d.]+)rad\)/.exec(el.style.transform);
-        const [x, y, a] = [Number(m[1]), Number(m[2]), Number(m[3])];
-        const w = el.offsetWidth, h = el.offsetHeight;
-        // a peça é uma pílula: metade da parte reta girada mais o raio
-        const ex = Math.abs((w - h) / 2 * Math.cos(a)) + h / 2, ey = Math.abs((w - h) / 2 * Math.sin(a)) + h / 2;
-        const cx = area.left + x + w / 2, cy = area.top + y + h / 2;
-        const ang = Math.atan2(Math.sin(a), Math.cos(a));
-        return { t: el.textContent, ang, esq: cx - ex - area.left, dir: area.right - (cx + ex), baixo: area.bottom - (cy + ey) };
-      });
-    });
-    for (const p of r) {
-      expect(Math.abs(p.ang), `${p.t} girada ${p.ang}`).toBeLessThanOrEqual(0.9);
-      expect(Math.min(p.esq, p.dir, p.baixo), `${p.t} fora da caixa: ${JSON.stringify(p)}`).toBeGreaterThanOrEqual(-2);
-    }
-  });
+test('FindBus mostra o uso diário fixo em 900+, sem contagem animada', async ({ page }) => {
+  await abrir(page);
+  expect(await page.content()).not.toContain('12,6');
+  const stat = page.locator('#p2 .stat');
+  await expect(stat).toHaveAttribute('aria-label', 'Mais de 900 usuários por dia útil');
+  await expect(stat).toContainText('usuários por dia útil');
+  await page.waitForFunction(() => window.__site && window.__site.viagem);
+  // em qualquer ponto da viagem o número já é o final
+  for (const f of [0, 0.3, 1]) {
+    await page.evaluate((f) => { const r = document.getElementById('viagem'); window.__site.irPara(r.getBoundingClientRect().top + scrollY + (r.offsetHeight - innerHeight) * (0.25 + 0.12 * f), true); }, f);
+    await page.waitForTimeout(200);
+    await expect(page.locator('#cnt')).toHaveText('900');
+  }
 });
-
-for (const [w, h] of [[1280, 800], [1270, 823], [1440, 900]]) {
-  test(`janelas da vitrine cabem inteiras na tela, até o fim da página de dentro (${w}×${h})`, async ({ page }) => {
-    await page.setViewportSize({ width: w, height: h });
-    await abrir(page, '/clientes/?teste');
-    await page.waitForFunction(() => window.__site && window.__site.vitrine);
-    const n = await page.locator('.win').count();
-    for (let i = 0; i < n; i++) {
-      // fim da rolagem de dentro da janela i: é quando ela mostra o que tem embaixo
-      await page.evaluate((i) => {
-        const win = document.querySelectorAll('.win')[i], marca = document.querySelectorAll('.win-mark')[i];
-        const preso = marca.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(win).top) || 0);
-        window.__site.irPara(preso + (win._ov || 0), true);
-      }, i);
-      await page.waitForTimeout(120);
-      const r = await page.evaluate((i) => {
-        const win = document.querySelectorAll('.win')[i], pg = win.querySelector('.win-page');
-        return { janela: win.getBoundingClientRect().bottom, ultimo: pg.lastElementChild.getBoundingClientRect().bottom, tela: innerHeight };
-      }, i);
-      expect(r.janela, `janela ${i + 1} passa da tela`).toBeLessThanOrEqual(r.tela);
-      expect(r.ultimo, `fim da janela ${i + 1} cortado`).toBeLessThanOrEqual(r.janela + 1);
-    }
-  });
-}
-
-for (const caminho of ['/ia/?teste', '/clientes/?teste']) {
-  test(`FindBus mostra o uso diário (900+ por dia útil), sem o número antigo de visitas (${caminho})`, async ({ page }) => {
-    await abrir(page, caminho);
-    expect(await page.content()).not.toContain('12,6');
-    const stat = page.locator('#p2 .stat');
-    await expect(stat).toHaveAttribute('aria-label', 'Mais de 900 usuários por dia útil');
-    await expect(stat).toContainText('usuários por dia útil');
-    // o contador anima em números inteiros e termina em 900
-    await page.waitForFunction(() => window.__site && window.__site.viagem);
-    for (const f of [0.3, 1]) {
-      await page.evaluate((f) => { const r = document.getElementById('viagem'); window.__site.irPara(r.getBoundingClientRect().top + scrollY + (r.offsetHeight - innerHeight) * (0.25 + 0.12 * f), true); }, f);
-      await page.waitForTimeout(200);
-      await expect(page.locator('#cnt')).toHaveText(/^\d{1,3}$/);
-    }
-  });
-}

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { abrir } from './ajuda.mjs';
 
-const NOMES = ['Bot Lab 3D', 'FindBus', 'Radar', 'Sim Racing'];
+const NOMES = ['Bot Lab 3D', 'FindBus', 'Radar', 'Extrator'];
 
 async function pronto(page) {
   await page.waitForFunction(() => window.__site && window.__site.viagem);
@@ -49,4 +49,15 @@ test('a conversa do bot aparece com a rolagem', async ({ page }) => {
   await abrir(page); await pronto(page);
   await irParaParada(page, 1);
   await expect(page.locator('#msgs .m.off')).toHaveCount(0);
+});
+
+test('o extrator preenche a planilha com a rolagem e termina com uma fatura para revisar', async ({ page }) => {
+  await abrir(page); await pronto(page);
+  await irParaParada(page, 2);
+  await expect(page.locator('#fatLinhas tr:not(.off)')).toHaveCount(0);
+  await irParaParada(page, 3);
+  await page.evaluate(() => { window.__site.irPara(document.getElementById('viagem').getBoundingClientRect().bottom + scrollY - innerHeight, true); dispatchEvent(new Event('scroll')); });
+  await expect(page.locator('#fatLinhas tr.off')).toHaveCount(0);
+  await expect(page.locator('#fatOk')).toHaveText('5');
+  await expect(page.locator('#fatSus')).toHaveText('1');
 });

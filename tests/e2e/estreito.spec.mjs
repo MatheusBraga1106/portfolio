@@ -5,19 +5,7 @@ import { abrir } from './ajuda.mjs';
 
 const sobrepoe = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 
-for (const caminho of ['/ia/', '/clientes/']) {
-  test(`caixa no celular: nada cobre o título e não há botão sem efeito (${caminho})`, async ({ page }) => {
-    await abrir(page, caminho);
-    await page.locator('#caixa').scrollIntoViewIfNeeded();
-    await expect(page.locator('#shake')).toBeHidden();
-    await expect(page.locator('#caixa .head p')).toBeHidden();
-    const r = await page.evaluate(() => ({
-      titulo: document.querySelector('#caixa h2').getBoundingClientRect().toJSON(),
-      pecas: [...document.querySelectorAll('#caixa .chip')].map((c) => c.getBoundingClientRect().toJSON()),
-    }));
-    for (const p of r.pecas) expect(sobrepoe(p, r.titulo), `peça ${JSON.stringify(p)} cobre o título`).toBe(false);
-  });
-
+for (const caminho of ['/']) {
   for (const largura of [375, 320]) {
     test(`nada passa da tela em ${largura}px (${caminho})`, async ({ page }) => {
       await page.setViewportSize({ width: largura, height: 740 });
@@ -26,7 +14,7 @@ for (const caminho of ['/ia/', '/clientes/']) {
       const r = await page.evaluate(() => {
         const W = document.documentElement.clientWidth;
         const fora = [];
-        for (const sel of ['#contato h2', '#contato .row', '#caixa h2', '#infra h2', '.hero h1 .split', '.hero .side']) {
+        for (const sel of ['#contato h2', '#contato .row', '#infra h2', '#servicos h2', '.hero h1 .split', '.hero .side']) {
           const el = document.querySelector(sel);
           const rg = document.createRange(); rg.selectNodeContents(el);
           const dir = Math.max(...[...rg.getClientRects()].map((q) => q.right), el.getBoundingClientRect().right);
@@ -57,21 +45,10 @@ for (const caminho of ['/ia/', '/clientes/']) {
 }
 
 test('no celular o número do FindBus vem com a legenda', async ({ page }) => {
-  await abrir(page, '/ia/?teste');
+  await abrir(page);
   await page.waitForFunction(() => window.__site && window.__site.viagem);
   await page.evaluate(() => window.__site.viagem.rolarPara(1, true));
   await expect(page.locator('#p2 .stat small')).toBeVisible();
   await expect(page.locator('#p2 .stat small')).toHaveText('usuários por dia útil');
 });
 
-test('no celular os detalhes do "Ver mais" cabem na tela e o X fica à vista', async ({ page }) => {
-  await abrir(page, '/clientes/');
-  await page.locator('.ct-card', { hasText: 'Robô desviador' }).getByRole('button', { name: 'Ver mais' }).click();
-  const d = page.locator('dialog[open]');
-  await expect(d).toBeVisible();
-  const r = await d.evaluate((el) => { const b = el.getBoundingClientRect(); return { esq: b.left, dir: b.right, W: document.documentElement.clientWidth, larg: el.scrollWidth - el.clientWidth }; });
-  expect(r.esq).toBeGreaterThanOrEqual(0);
-  expect(r.dir).toBeLessThanOrEqual(r.W);
-  expect(r.larg).toBeLessThanOrEqual(0);
-  await expect(d.getByRole('button', { name: 'Fechar' })).toBeInViewport();
-});

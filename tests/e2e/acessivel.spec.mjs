@@ -2,8 +2,7 @@ import { test, expect } from '@playwright/test';
 import { abrir } from './ajuda.mjs';
 
 const VERSOES = [
-  { caminho: '/ia/?teste', canonica: 'https://ia.matheusbragadev.com/', og: 'https://ia.matheusbragadev.com/assets/img/og-ia.png' },
-  { caminho: '/clientes/?teste', canonica: 'https://matheusbragadev.com/', og: 'https://matheusbragadev.com/assets/img/og-clientes.png' },
+  { caminho: '/?teste', canonica: 'https://matheusbragadev.com/', og: 'https://matheusbragadev.com/assets/img/og-clientes.png' },
 ];
 const so = (info, nome) => test.skip(info.project.name !== nome, 'só no projeto ' + nome);
 
@@ -21,12 +20,10 @@ for (const v of VERSOES) {
   test(`celular sem rolagem para o lado ${v.caminho}`, async ({ page }, info) => {
     so(info, 'celular');
     await abrir(page, v.caminho);
-    await page.waitForFunction(() => window.__site && window.__site.vitrine);
+    await page.waitForFunction(() => window.__site && window.__site.viagem);
     const larga = () => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     expect(await larga()).toBeLessThanOrEqual(0);
     await page.evaluate(() => window.__site.viagem.rolarPara(1, true));
-    expect(await larga()).toBeLessThanOrEqual(0);
-    await page.evaluate(() => window.__site.vitrine.irParaJanela(2, true));
     expect(await larga()).toBeLessThanOrEqual(0);
     // rolar a página inteira até o rodapé, como um dedo faria
     await page.evaluate(() => scrollTo(0, 0));
@@ -44,12 +41,11 @@ for (const v of VERSOES) {
     await expect(page.locator('html')).toHaveClass(/flat/);
     for (const h of await page.locator('.scene h2').all()) await expect(h).toBeVisible();
     await expect(page.locator('.scene h2')).toHaveCount(4);
-    await expect(page.locator('.win h3')).toHaveCount(2);
-    for (const h of await page.locator('.win h3').all()) { await h.scrollIntoViewIfNeeded(); await expect(h).toBeVisible(); }
+    await expect(page.locator('#fatLinhas tr.off')).toHaveCount(0);
     // nenhum texto ou cartão com opacidade efetiva menor que 1
     const apagados = await page.evaluate(() => {
       const efetiva = (el) => { let o = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity); return o; };
-      return [...document.querySelectorAll('main h1, main h2, main h3, main h4, main h5, main p, main li, .ct-card, .chip, #msgs .m')]
+      return [...document.querySelectorAll('main h1, main h2, main h3, main h4, main h5, main p, main li, .ct-card, .chip, #msgs .m, #fatLinhas tr')]
         .filter((el) => el.closest('[aria-hidden="true"]') === null && efetiva(el) < 0.99)
         .map((el) => el.tagName + '.' + el.className + ': ' + (el.textContent || '').trim().slice(0, 30));
     });
@@ -60,7 +56,7 @@ for (const v of VERSOES) {
     so(info, 'desktop');
     await abrir(page, v.caminho);
     await page.keyboard.press('Tab');
-    for (const alvo of [page.locator('.lj-caminho.prin'), page.locator('.ct-card .ct-mais').first(), page.locator('#mag')]) {
+    for (const alvo of [page.locator('#zap'), page.locator('#contato .ct-zap'), page.locator('#servicos a.ex').first(), page.locator('#mag')]) {
       await alvo.focus();
       const contorno = await alvo.evaluate((el) => getComputedStyle(el).outlineStyle);
       expect(contorno).not.toBe('none');

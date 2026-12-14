@@ -2,9 +2,8 @@
 import { irPara } from './rolagem.js';
 import { iniciarAbertura, prepararTitulo } from './abertura3d.js';
 import { iniciarViagem } from './viagem.js';
-import { iniciarVitrine } from './vitrine.js';
-import { iniciarCaixa } from './caixa.js';
 import { iniciarContato } from './contato.js';
+import { ligarTopo } from './topo.js';
 
 const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const toque = matchMedia('(pointer: coarse)').matches;
@@ -42,30 +41,15 @@ if (cur && !toque && G && !reduzido) {
   document.addEventListener('pointerout', (e) => { if (e.target.closest('[data-hover], a, button')) cur.classList.remove('big'); });
 }
 
-// topo: some ao rolar para baixo (para não ficar por cima do conteúdo) e volta ao rolar para cima.
-// Só decide depois de um passo de 8 px, porque a rolagem suave avança de pouco em pouco.
-const topo = document.querySelector('header.top');
-if (topo) {
-  let ultimo = scrollY;
-  addEventListener('scroll', () => {
-    const y = scrollY;
-    if (y < innerHeight * 0.5) { topo.classList.remove('oculto'); ultimo = y; return; }
-    if (Math.abs(y - ultimo) < 8) return;
-    topo.classList.toggle('oculto', y > ultimo && !topo.contains(document.activeElement));
-    ultimo = y;
-  }, { passive: true });
-  topo.addEventListener('focusin', () => topo.classList.remove('oculto'));
-}
+ligarTopo();
 
 prepararTitulo();
 iniciarAbertura();
 const viagemSite = iniciarViagem(lenis);
-const vitrineSite = iniciarVitrine(lenis);
-iniciarCaixa();
 iniciarContato();
 
-// links internos (#secao): rolam até a seção. Links com data-go/data-win/data-inner e os #p1..#p4 têm tratamento próprio.
-document.querySelectorAll('a[href^="#"]:not([href="#"]):not([data-go]):not([data-win]):not([data-inner])').forEach((a) => {
+// links internos (#secao): rolam até a seção. Links com data-go e os #p1..#p4 têm tratamento próprio.
+document.querySelectorAll('a[href^="#"]:not([href="#"]):not([data-go])').forEach((a) => {
   if (/^#p\d$/.test(a.getAttribute('href'))) return;
   a.addEventListener('click', (e) => {
     const alvo = document.querySelector(a.getAttribute('href'));
@@ -76,7 +60,7 @@ document.querySelectorAll('a[href^="#"]:not([href="#"]):not([data-go]):not([data
 });
 
 // Recarregar: a restauração automática do navegador erra, porque a página muda de altura depois de carregar
-// (pino da abertura, margens das janelas). Guardamos a rolagem ao sair e devolvemos quando o layout assenta.
+// (pino da abertura). Guardamos a rolagem ao sair e devolvemos quando o layout assenta.
 const CHAVE = 'portfolio-rolagem:' + location.pathname;
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 addEventListener('pagehide', () => { try { sessionStorage.setItem(CHAVE, String(Math.round(scrollY))); } catch { /* sem armazenamento: começa do topo */ } });
@@ -86,13 +70,12 @@ function devolverRolagem() {
   // só ao recarregar ou voltar/avançar: uma visita nova começa pela abertura, do topo
   const nav = performance.getEntriesByType('navigation')[0];
   if (y === null || location.hash || !nav || !['reload', 'back_forward'].includes(nav.type)) return;
-  if (vitrineSite) vitrineSite.refazer();
   irPara(Number(y), true);
   dispatchEvent(new Event('scroll'));
 }
 const assentar = () => requestAnimationFrame(() => requestAnimationFrame(devolverRolagem));
 if (document.readyState === 'complete') assentar(); else addEventListener('load', assentar, { once: true });
 
-const site = { lenis, irPara, viagem: viagemSite, vitrine: vitrineSite };
+const site = { lenis, irPara, viagem: viagemSite };
 if (new URLSearchParams(location.search).has('teste')) window.__site = site;
 export default site;
