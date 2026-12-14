@@ -1,0 +1,69 @@
+/* Páginas internas: Outros projetos e Quem sou. Mesmo mundo escuro da página principal, sem a viagem. */
+.pg{padding-top:clamp(110px,16vh,170px)}
+.pg-topo{padding-bottom:clamp(40px,7vh,80px);border-bottom:1px solid var(--rule)}
+.pg-topo h1{font-family:var(--display);font-stretch:118%;font-weight:900;font-size:clamp(44px,8vw,120px);line-height:.88;letter-spacing:-.04em;margin:14px 0 22px}
+.pg-topo p{font-size:clamp(17px,1.6vw,21px);color:#d6d2ca;max-width:56ch;margin:0}
+.top nav a[aria-current]{text-decoration:underline;text-underline-offset:5px}
+
+/* Outros projetos: um bloco por projeto, imagem de um lado e texto do outro */
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(48px,8vh,90px);border-bottom:1px solid var(--rule);scroll-margin-top:80px}
+.proj:nth-child(even) .proj-fig{order:2}
+.proj-fig{margin:0;background:#f3efe6;border-radius:18px;overflow:hidden;aspect-ratio:480/340;display:grid;place-items:center}
+.proj-fig svg{width:100%;height:100%;display:block}
+.proj-fig img{width:100%;height:100%;object-fit:cover}
+.proj-fig.escura{background:#121110}
+.proj h2{font-family:var(--sign);font-weight:900;font-size:clamp(44px,5.4vw,84px);line-height:.86;text-transform:uppercase;margin:10px 0 14px}
+.proj p{margin:0 0 18px;color:#d6d2ca;max-width:52ch}
+.selos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 22px}
+.selos div{border-top:1.5px solid var(--paper);padding-top:8px}
+.selos dt{font-family:var(--display);font-weight:700;font-size:clamp(17px,1.6vw,22px);line-height:1.1}
+.selos dd{margin:2px 0 0;color:var(--dim);font-size:13px}
+.links{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bt{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;padding:12px 18px;border-radius:999px;background:var(--paper);color:var(--ink);transition:transform .18s var(--ease)}
+.bt:hover{transform:translateY(-2px)}
+.bt.linha{background:transparent;color:var(--paper);border:1.5px solid currentColor}
+.nota{font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:.04em}
+
+/* Quem sou */
+.numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-bottom:1px solid var(--rule)}
+.numeros div{padding:clamp(24px,4vh,40px) 24px clamp(24px,4vh,40px) 0}
+.numeros div+div{border-left:1px solid var(--rule);padding-left:24px}
+.numeros b{display:block;font-family:var(--sign);font-weight:900;font-size:clamp(44px,5vw,80px);line-height:.9;color:var(--yellow)}
+.numeros span{color:#d6d2ca;font-size:14.5px}
+.bloco{padding-block:clamp(48px,8vh,90px);border-bottom:1px solid var(--rule)}
+.bloco h2{font-family:var(--display);font-stretch:108%;font-weight:700;font-size:clamp(30px,4.2vw,56px);line-height:1;letter-spacing:-.02em;margin:12px 0 32px}
+.linha-tempo{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.linha-tempo li{display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid var(--rule)}
+.linha-tempo time{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow);padding-top:5px}
+.linha-tempo b{display:block;font-family:var(--display);font-stretch:110%;font-weight:700;font-size:clamp(20px,2vw,26px);line-height:1.15;margin-bottom:6px}
+.linha-tempo span{color:#bdb9b2;max-width:62ch;display:block}
+.passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:passo}
+.passos li{counter-increment:passo;border:1px solid var(--rule);border-radius:16px;padding:20px;display:grid;gap:8px;align-content:start}
+.passos li::before{content:counter(passo,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--yellow);letter-spacing:.1em}
+.passos b{font-family:var(--display);font-stretch:110%;font-weight:700;font-size:20px}
+.passos span{color:#bdb9b2;font-size:14.5px}
+
+/* chamada final das páginas internas */
+.chamada{background:var(--signal);color:#fff;padding-block:clamp(60px,10vh,110px)}
+.chamada h2{font-family:var(--display);font-stretch:118%;font-weight:900;font-size:clamp(36px,7vw,100px);line-height:.88;letter-spacing:-.04em;margin:12px 0 26px}
+.chamada .links{gap:16px 24px}
+.chamada .ct-zap{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;font:700 17px var(--text);padding:18px 26px;border-radius:999px}
+.chamada code{font-family:var(--mono);font-size:15px}
+/* endereço e link quebram linha em tela estreita (em 320 px os dois juntos não cabem) */
+.chamada .mail{display:flex;flex-wrap:wrap;gap:6px 12px;min-width:0}
+.chamada .mail a{font-weight:600;font-size:15px;text-underline-offset:4px}
+.ft{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:22px max(22px,calc(env(safe-area-inset-bottom,0px) + 80px));color:var(--dim);font-family:var(--mono);font-size:11.5px}
+.ft nav{display:flex;gap:16px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .proj{grid-template-columns:1fr}
+  .proj:nth-child(even) .proj-fig{order:0}
+  .passos{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .selos{grid-template-columns:1fr}
+  .numeros{grid-template-columns:1fr}
+  .numeros div,.numeros div+div{border-left:0;padding-left:0;border-top:1px solid var(--rule)}
+  .linha-tempo li{grid-template-columns:1fr;gap:6px}
+  .passos{grid-template-columns:1fr}
+}

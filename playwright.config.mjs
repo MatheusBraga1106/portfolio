@@ -13,7 +13,7 @@ export default defineConfig({
     { name: 'desktop', testIgnore: /estreito\.spec\.mjs/, use: { viewport: { width: 1280, height: 800 } } },
     {
       name: 'celular',
-      testMatch: /(acessivel|revisao|estreito)\.spec\.mjs/,
+      testMatch: /(acessivel|revisao|estreito|contato)\.spec\.mjs/,
       use: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 },
     },
     {

@@ -1,11 +1,22 @@
-// Parte final da página: o ponto de luz da infraestrutura, as entradas de "O que eu faço" e do contato,
-// e o botão redondo que copia o e-mail (atraído pelo mouse).
+// Parte final da página: o ponto de luz da infraestrutura, a entrada do contato, o botão redondo que copia
+// o e-mail (atraído pelo mouse) e o botão flutuante de WhatsApp, que some quando o contato está na tela.
 import { noVisivel } from './rolagem.js';
+import { preencherEmail } from './email.js';
+
+/** Esconde o botão flutuante enquanto o alvo (o contato, com o botão grande) está na tela. */
+export function ligarZap(alvo = document.getElementById('contato')) {
+  const zap = document.getElementById('zap');
+  if (!zap || !alvo || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver((es) => zap.classList.toggle('fora', es[0].isIntersecting), { threshold: 0.15 }).observe(alvo);
+}
 
 export function iniciarContato() {
   const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const toque = matchMedia('(pointer: coarse)').matches;
   const G = !!window.gsap;
+
+  preencherEmail();
+  ligarZap();
 
   if (G && !reduzido && innerWidth > 760 && document.getElementById('pkt')) {
     gsap.fromTo('#pkt', { left: '10%' }, { left: '90%', duration: 2.4, ease: 'power1.inOut', repeat: -1, repeatDelay: 0.5 });
